@@ -9,7 +9,7 @@ retrieval. A student that improves on validation becomes the next parent.
 
 ## Paper and project page
 
-[Paper (PDF)](https://github.com/ssttzhang/MemDist/blob/main/website/MemDist.pdf) · [Project page and offline build](website/)
+[Project page](https://ssttzhang.github.io/MemDist/) · [中文主页](https://ssttzhang.github.io/MemDist/?lang=zh) · [Paper (PDF)](https://ssttzhang.github.io/MemDist/MemDist.pdf) · [Offline build](website/)
 
 ```bash
 git clone https://github.com/ssttzhang/MemDist.git

@@ -18,7 +18,9 @@ Open [index.html](index.html) in a modern browser. The page works from disk or a
 Open `index.html` directly or run `python -m http.server 8000 --bind 127.0.0.1 --directory website` from the repository root.
 The paper and figures use relative paths. Source links open the bundled files in the reader. Opening a source link in another tab takes you to [the repository](https://github.com/ssttzhang/MemDist).
 
-The GitHub Pages workflow runs only when started manually. Pushing a commit does not publish the site. Once the manuscript and source are ready for publication, select **GitHub Actions** in **Settings → Pages**, then run **Deploy project page** from the Actions tab on `main`. The deployment includes the paper and the source excerpts in `library.js`. The default project URL after deployment is `https://ssttzhang.github.io/MemDist/`.
+[English](https://ssttzhang.github.io/MemDist/) · [中文](https://ssttzhang.github.io/MemDist/?lang=zh) · [Paper (PDF)](https://ssttzhang.github.io/MemDist/MemDist.pdf)
+
+To publish an update, run **Deploy project page** from the Actions tab on `main`. The workflow runs only when started manually. It publishes the paper, static assets and source excerpts in `library.js`.
 
 ## Refresh the reader
 
