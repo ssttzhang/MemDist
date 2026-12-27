@@ -1,0 +1,94 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memdist"
+version = "0.2.0"
+description = "Dynamic memory augmented rollout distillation for interactive agents"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.5,<3",
+    "PyYAML>=6,<7",
+    "jsonschema>=4.20,<5",
+    "numpy>=1.26,<3",
+]
+
+[project.optional-dependencies]
+automationbench = ["openai>=2,<3", "httpx>=0.27,<1"]
+scienceworld = ["scienceworld==1.2.3", "py4j>=0.10.9,<0.11"]
+alfworld = [
+    "alfworld==0.4.2",
+    "textworld==1.6.2",
+    "fast-downward-textworld==20.6.4",
+]
+dev = [
+    "pytest>=8,<10",
+    "transformers==5.3.0",
+    "tokenizers>=0.22,<0.23",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "build",
+    "httpx>=0.27,<1",
+    "Jinja2>=3.1,<4",
+    "openai>=2,<3",
+    "types-PyYAML",
+    "types-jsonschema",
+]
+
+[project.scripts]
+memdist = "memdist.cli:main"
+memdist-run-sft = "memdist.sft.trainer:main"
+memdist-export-checkpoint = "memdist.runtime.deployment_export:main"
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.yaml", "*.sh", "*.html", "*.css", "LICENSE", "*.md"]
+"memdist.benchmarks.webshop.environment.vendor.web_agent_site" = ["templates/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error", "ignore::DeprecationWarning"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["python", "tests"]
+extend-exclude = ["python/memdist/benchmarks/webshop/environment/vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM", "RUF"]
+# Persisted domain enums keep their existing str/Enum conversion behavior.
+ignore = ["UP042"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "python"
+strict = true
+plugins = ["pydantic.mypy"]
+explicit_package_bases = true
+
+# Keep the same reviewed profiles and native worker scripts in source and wheel installs.
+[tool.setuptools.data-files]
+"share/memdist/configs/alfworld" = ["configs/alfworld/qwen35-*.yaml"]
+"share/memdist/configs/webshop" = ["configs/webshop/qwen35-*.yaml"]
+"share/memdist/configs/scienceworld" = ["configs/scienceworld/qwen35-*.yaml", "configs/scienceworld/selection.json"]
+"share/memdist/configs/automationbench" = ["configs/automationbench/qwen35-*.yaml", "configs/automationbench/task_split_seed42.json"]
+"share/memdist/scripts/scienceworld" = ["scripts/scienceworld/run_memrl_batch.py", "scripts/scienceworld/train_block.sh"]
+"share/memdist/scripts/automationbench" = [
+    "scripts/automationbench/native_worker.py", "scripts/automationbench/context_management.py",
+    "scripts/automationbench/generate_split.py",
+    "scripts/automationbench/local_auxiliary.py", "scripts/automationbench/native_provider_replay.py",
+    "scripts/automationbench/prepare_model_view.py", "scripts/automationbench/prepare_qwen_tool_history_template.py",
+]
+"share/memdist/scripts/reproduction" = ["scripts/reproduction/prepare_qwen35_27b_model_view.py"]

@@ -1,0 +1,2 @@
+# Downloader used only by memdist.benchmarks.webshop.environment.prepare.
+gdown==5.2.0

@@ -1,0 +1,65 @@
+# AutomationBench MemDist paper recipe, Qwen3.5-9B.
+# Set the local paths as described in docs/automationbench.md.
+benchmark: automationbench
+model: ${AUTOMATIONBENCH_MODEL_VIEW}
+embedding_model: ${MEMDIST_EMBEDDING_MODEL}
+data_root: ${AUTOMATIONBENCH_SOURCE}
+output_dir: ${AUTOMATIONBENCH_RUN_ROOT}
+sft_acquisition: awt
+sft_max_length: 131072
+final_model_selection: last_accepted
+memory:
+  max_count: 3
+  min_similarity: null
+  score_margin: 1.0
+  min_selected_count: 0
+runtime:
+  python: ${MEMDIST_PYTHON}
+  sft_python: ${MEMDIST_SFT_PYTHON}
+  gpus: [0, 1, 2, 3, 4, 5, 6, 7]
+  policy_tensor_parallel_size: 1
+  episode_batch_size: 64
+  replica_capacity: 8
+  policy_base_port: 19020
+  embedding_port: 19031
+  nccl_base_port: 19120
+  sft_master_port: 19220
+  policy_memory_fraction: 0.65
+  embedding_memory_fraction: 0.10
+  policy_deterministic_inference: true
+  policy_sampling_backend: pytorch
+  policy_random_seed: 42
+  policy_disable_radix_cache: false
+  policy_max_running_requests: null
+  startup_timeout_seconds: 900
+  sft_learning_rate: 0.00001
+  sft_parameter_storage_dtype: bf16
+  sft_causal_conv_backend: auto
+  thinking_enabled: false
+  reflection_thinking_enabled: false
+  action_max_output_tokens: 4096
+automationbench:
+  paper_runtime: 9b
+  split_manifest: configs/automationbench/task_split_seed42.json
+  chat_template: ${AUTOMATIONBENCH_MODEL_VIEW}/chat_template.jinja
+  worker_command:
+    - ${AUTOMATIONBENCH_PYTHON}
+    - ${MEMDIST_ROOT}/scripts/automationbench/native_worker.py
+  train_per_outer: 128
+  control_size: 100
+  max_outers: 10
+  seed: 42
+  evaluation_seeds: [1001, 1002, 1003]
+  sft_seed: 42
+  awt_min_teacher_score: 0.75
+  awt_teacher_max_attempts: 5
+  sft_strip_tool_call_thought: false
+  context_management: none
+  temperature: 0.8
+  validation_temperature: 0.4
+  max_steps: 50
+  no_tool_turn_limit: 1
+  max_output_tokens: 4096
+  context_length: 131072
+  timeout_seconds: 1200
+  terminal_test: true

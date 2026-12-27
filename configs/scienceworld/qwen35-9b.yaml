@@ -1,0 +1,35 @@
+# Use memdist run --benchmark scienceworld --size SIZE --precision bf16|fp32.
+benchmark: scienceworld
+model: ./models/Qwen3.5-9B
+embedding_model: ./models/Qwen3-0.6B-Embedding
+data_root: ./configs/scienceworld
+output_dir: ./runs/scienceworld-9b
+sft_acquisition: awt
+final_model_selection: last_accepted
+memory:
+  max_count: 2
+  min_similarity: 0.7740756394585467
+  score_margin: 1.0
+  min_selected_count: 0
+runtime:
+  gpus: [0, 1, 2, 3, 4, 5, 6, 7]
+  policy_tensor_parallel_size: 1
+  replica_capacity: 8
+  episode_batch_size: 64
+  policy_base_port: 28600
+  nccl_base_port: 28700
+  embedding_port: 28620
+  sft_master_port: 29671
+  policy_memory_fraction: 0.70
+  embedding_memory_fraction: 0.10
+  policy_deterministic_inference: true
+  policy_sampling_backend: pytorch
+  policy_random_seed: 42
+  policy_disable_radix_cache: false
+  sft_learning_rate: 4.0e-6
+  sft_parameter_storage_dtype: fp32
+  sft_causal_conv_backend: auto
+  thinking_enabled: false
+  reflection_thinking_enabled: false
+  action_max_output_tokens: 512
+sft_max_length: 16384

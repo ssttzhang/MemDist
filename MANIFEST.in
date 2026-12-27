@@ -1,0 +1,15 @@
+include README.md LICENSE THIRD_PARTY_NOTICES.md
+include configs/README.md
+recursive-include configs/alfworld *.yaml
+recursive-include configs/webshop *.yaml
+recursive-include configs/scienceworld *.yaml selection.json
+recursive-include configs/automationbench *.yaml task_split_seed42.json README.md
+recursive-include requirements *.txt
+recursive-include docs *.md
+include scripts/README.md scripts/__init__.py scripts/prepare_webshop_data.py
+include scripts/reproduction/prepare_qwen35_27b_model_view.py
+include scripts/scienceworld/run_formal.py scripts/scienceworld/run_memrl_batch.py scripts/scienceworld/train_block.sh
+recursive-include scripts/automationbench *.py README.md
+recursive-include tests *.py
+recursive-include python *.yaml *.json *.sh *.html *.md LICENSE
+global-exclude __pycache__ *.py[cod]

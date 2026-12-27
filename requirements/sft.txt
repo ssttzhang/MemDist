@@ -1,0 +1,9 @@
+# SFT environment for all four benchmarks.
+# Torch is installed separately from the official CUDA 12.9 wheel index.
+accelerate==1.14.0
+# Install causal-conv1d==1.7.0 after Torch with --no-build-isolation;
+# its source build imports Torch and may need the local CUDA toolkit. See docs/environment.md.
+fla-core==0.4.1
+flash-linear-attention==0.4.1
+transformers==5.3.0
+triton==3.5.1

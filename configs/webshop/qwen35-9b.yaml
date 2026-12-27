@@ -1,0 +1,33 @@
+# Paper-table reproduction profile. Paths are resolved from the launch directory.
+benchmark: webshop
+model: ./models/Qwen3.5-9B
+embedding_model: ./models/Qwen3-0.6B-Embedding
+data_root: ./datasets/webshop
+output_dir: ./runs/paper/webshop-qwen35-9b
+sft_acquisition: awt
+final_model_selection: last_accepted
+webshop_development_source: legacy_index_test109
+webshop_awt_min_teacher_score: 1.0
+webshop_prompt_contract: plain_thought_action_v1
+webshop_memory_view: success_only_v1
+memory:
+  max_count: 2
+  min_similarity: null
+  score_margin: 1.0
+  min_selected_count: 1
+runtime:
+  gpus: [0, 1, 2, 3, 4, 5, 6, 7]
+  policy_tensor_parallel_size: 1
+  episode_batch_size: 64
+  replica_capacity: 8
+  policy_memory_fraction: 0.70
+  # Match the historical high-concurrency serving path; strict replay is opt-in diagnostics.
+  policy_deterministic_inference: false
+  policy_disable_radix_cache: false
+  embedding_memory_fraction: 0.10
+  sft_learning_rate: 4.0e-6
+  sft_parameter_storage_dtype: bf16
+  thinking_enabled: false
+  reflection_thinking_enabled: false
+  action_max_output_tokens: 512
+sft_max_length: 4096

@@ -1,0 +1,93 @@
+/* A chapter and source files can be read together, even in a single offline HTML. */
+.guide-layout{display:grid;grid-template-columns:clamp(210px,22%,254px) minmax(0,1fr);gap:clamp(28px,5vw,80px);border-top:1px solid var(--line);padding-top:34px}
+.guide-layout aside{border-right:1px solid var(--line)}
+.guide-nav{position:sticky;top:100px;max-height:calc(100vh - 126px);overflow:auto;padding-right:22px}
+.guide-nav>div+div{margin-top:24px}
+.guide-nav b{display:block;color:var(--muted);font-size:15px;font-weight:570;margin:0 0 6px 13px}
+.guide-nav a{display:block;font-weight:550;padding:6px 11px;border-left:2px solid transparent}
+.guide-nav a[aria-current]{color:var(--deep);border-left-color:var(--accent);background:#f7eae0;border-radius:0 5px 5px 0;font-weight:670}
+.guide-nav a:not([aria-current]):hover{background:#f4f3ee}
+.guide-lookup{position:relative;display:flex;align-items:center;color:var(--muted);margin-bottom:4px}
+.guide-lookup svg{position:absolute;left:14px;pointer-events:none}
+.guide-lookup input{min-width:0;width:100%;height:44px;background:transparent;border:1px solid #bbc5c6;color:var(--ink);border-radius:6px;padding:8px 12px 8px 44px;font:inherit;appearance:none}
+.guide-lookup input:focus{outline:2px solid #3d6b98;outline-offset:2px}
+#matches{position:absolute;top:calc(100% + 7px);z-index:3;right:0;color:var(--ink);width:min(410px,89vw);max-height:min(405px,50vh);overflow:auto;border:1px solid var(--line);background:white;box-shadow:0 16px 40px #192f411a;border-radius:5px}
+#matches a,#matches>span{display:block;padding:11px 16px;border-bottom:1px solid #edf0ee}
+#matches a:is(:focus,:hover){background:#f2f6f5;color:var(--deep);outline-offset:-3px}
+#matches b{display:block;font-size:14px;font-weight:540;color:var(--muted)}
+#mobile-chapter{display:none}
+#guide{max-width:850px;color:var(--ink);overflow-wrap:anywhere}
+#guide:focus,#guide :is(h3,h4,h5):focus{outline:none}
+.guide-title,.guide-pager,.guide-sample>div{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.guide-title{margin-bottom:22px}
+#guide h3{font-size:clamp(26px,2.4vw,34px);text-wrap:balance}
+.guide-title select,#mobile-chapter{border:1px solid var(--line);background-color:transparent;color:var(--sub);padding:7px 9px;max-width:100%;font-size:15px;font-weight:560;border-radius:5px}
+.guide-title select{width:9.4em;flex-shrink:0}
+:lang(zh) .guide-title select{width:7.2em}
+#guide h4,#guide h5{font-size:23px;line-height:1.35;font-weight:620;letter-spacing:-.02em;margin:1.45em 0 .55em;scroll-margin-top:46px}
+#guide h5{font-size:19px}
+#guide h4 a:hover:after,#guide h5 a:hover:after{content:' #';color:var(--accent)}
+#guide :is(p,ul,ol){font-size:17px;color:#304858;line-height:1.78;margin:.75em 0}
+#guide :is(ul,ol){padding-left:1.5em}
+#guide li{padding-left:.24em;margin-bottom:.6em}
+#guide li::marker{color:var(--deep);font-weight:580}
+#guide :is(p,li,td,th) a{text-decoration:underline;text-decoration-color:#bdcec9;text-underline-offset:.22em;font-weight:590;color:#196c62}
+#guide :is(p,li,td,th) a:hover{color:var(--deep)}
+#guide strong{font-weight:650;color:var(--ink)}
+#guide code{font:500 .89em/1.5 var(--mono);tab-size:4}
+#guide :not(pre)>code{color:#305477;background:#e9eff1;border-radius:4px;padding:2px 4px}
+.guide-sample,.guide-table{margin:1.25em 0}
+.guide-sample{border-radius:7px;overflow:hidden;background:#1b3041;color:#f6f7f6}
+.guide-sample>div{padding:9px 19px;border-bottom:1px solid #344b5b;color:#b7c8d2;font:530 14px var(--mono)}
+.guide-sample button{display:inline-flex;align-items:center;gap:7px;padding:4px 0;font:580 15px var(--sans);color:white}
+.guide-sample button:hover{color:#f4c3ac}
+#guide .guide-sample pre{overflow:auto;padding:18px 20px 21px;line-height:1.52;outline-offset:-3px}
+.guide-table{width:100%;overflow:auto;border-block:1px solid #bdcac9}
+.guide-table table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;line-height:1.4;overflow-wrap:normal}
+.guide-table :is(td,th){padding:11px 12px;text-align:left}
+.guide-table th{background:#e9eeea;vertical-align:bottom;font-weight:630}
+.guide-table tbody tr+tr{border-top:1px solid #e0e4e0}
+.guide-table tbody tr:hover{background:#f1f3ee}
+#guide[data-chapter="paper-recipes"] .guide-table tbody :is(td:first-child,td:nth-child(2),td:last-child){white-space:nowrap}
+#guide[data-chapter="paper-recipes"] tbody tr.profile-heading{border-top:1px solid #a7b8b5}
+#guide[data-chapter="paper-recipes"] td:last-child{font-weight:650}
+.guide-pager{border-top:1px solid var(--line);margin-top:40px;padding-top:22px;color:var(--deep);font-weight:620}
+.guide-pager a:hover{text-decoration:underline;text-underline-offset:5px}
+.guide-pager a:last-child{margin-left:auto;text-align:right}
+@media(max-width:960px){
+ .guide-layout{grid-template-columns:185px minmax(0,1fr);gap:24px}
+ .guide-nav{padding-right:13px}
+ .guide-nav a{font-size:15px;padding-inline:8px}
+ .guide-title{flex-wrap:wrap}
+}
+@media(max-width:740px){
+ #docs .heading{grid-template-columns:100%}
+ .guide-layout{display:block;padding-top:16px}
+ .guide-nav{display:none}
+ .guide-layout aside{position:sticky;top:62px;background:var(--paper);z-index:2;padding-block:10px 14px;border:none;border-bottom:1px solid var(--line)}
+ #mobile-chapter{display:block;width:100%;font-size:16px;padding:9px;color:var(--ink)}
+ .guide-title{margin:22px auto 14px;gap:10px}
+ #guide :is(h4,h5){scroll-margin-top:88px}
+ #guide :is(p,ul,ol){font-size:16px}
+ .guide-table :is(td,th){padding:10px}
+ #guide :is(.guide-sample pre,.guide-sample>div){padding-inline:14px}
+ .guide-table{max-width:100%}
+ .guide-pager{font-size:15px;gap:8px}
+}
+
+.profile-heading,.narrow-caption{display:none}
+#guide[data-chapter="paper-recipes"] tbody tr:nth-child(2){border-top:1px solid #b7c6c2}
+.guide-table table:has(th:nth-child(5)){min-width:620px}
+@media(max-width:740px){
+ #guide[data-chapter="paper-recipes"] table{min-width:0;font-size:clamp(12px,3.6vw,15px)}
+ #guide[data-chapter="paper-recipes"] table :is(td,th){padding:9px 4px}
+ #guide[data-chapter="paper-recipes"] table :is(th,td):is(:first-child,:nth-child(3)):not([colspan]),
+ .wide-caption{display:none}
+ .narrow-caption{display:inline}
+ .profile-heading{display:table-row}
+ #guide .profile-heading th{font-size:14px;background:#f0f2ee;color:#365568}
+ #guide[data-chapter="paper-recipes"] table :is(th,td):not([colspan]){white-space:nowrap;text-align:center!important}
+ #guide[data-chapter="paper-recipes"] table :is(th,td):nth-child(2){text-align:left!important}
+ #guide[data-chapter="paper-recipes"] table :is(th,td):last-child:not([colspan]){text-align:right!important}
+ #guide[data-chapter="paper-recipes"] tbody tr:nth-child(2){border-top:0}
+}

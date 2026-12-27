@@ -1,0 +1,36 @@
+# Paper-table reproduction profile. Paths are resolved from the launch directory.
+benchmark: alfworld
+model: ./models/Qwen3.5-9B
+embedding_model: ./models/Qwen3-0.6B-Embedding
+data_root: ./datasets/alfworld
+output_dir: ./runs/paper/alfworld-qwen35-9b
+sft_acquisition: awt
+final_model_selection: last_accepted
+alfworld:
+  teacher_headroom_denominator: 10
+  student_headroom_denominator: 20
+  memory_injection_deduplicate: false
+  awt_teacher_stop_policy: first_success
+memory:
+  max_count: 5
+  min_similarity: 0.90
+  score_margin: 1.0
+  min_selected_count: 0
+runtime:
+  gpus: [0, 1, 2, 3, 4, 5, 6, 7]
+  policy_tensor_parallel_size: 1
+  episode_batch_size: 64
+  replica_capacity: 8
+  policy_memory_fraction: 0.70
+  # Match the historical high-concurrency serving path; strict replay is opt-in diagnostics.
+  policy_deterministic_inference: false
+  policy_disable_radix_cache: false
+  embedding_memory_fraction: 0.10
+  sft_learning_rate: 4.0e-6
+  sft_parameter_storage_dtype: bf16
+  # Historical ALFWorld-9B SFT used FLA gated-delta kernels with Torch convolution.
+  sft_causal_conv_backend: torch
+  thinking_enabled: false
+  reflection_thinking_enabled: false
+  action_max_output_tokens: 512
+sft_max_length: 4096
