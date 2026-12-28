@@ -51,15 +51,74 @@ const MDCharts = (() => {
     return out+`<circle cx="320" cy="320" r="81" fill="#fffefa" stroke="#cdd2cc"/>
       <g id="hub" text-anchor="middle" aria-hidden="true">${center(zh)}</g></svg>`;
   }
-  function bindWheel(container,data,zh) {
+
+  function costChart(zh) {
+    return `<figure class="compute" aria-label="${zh?'训练成本对比':'Training cost comparison'}">
+      <figcaption><div class="compute-heading">
+        <strong>GPU-hours <svg width="15" height="18" viewBox="0 0 15 18" aria-hidden="true"><path d="M7.5 1v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></strong>
+        <label><select id="cost-task" aria-label="${zh?'基准':'Benchmark'}">
+          ${Object.entries({average:zh?'四项合计':'4-benchmark total', ...tasks}).map(([id,name])=>
+            `<option value="${id}">${name}</option>`).join('')}
+        </select><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></label>
+      </div>
+      <div class="compute-model" role="group" aria-label="${zh?'模型':'Backbone'}">
+        ${Object.entries(models).map(([id,name])=>`<button data-cost-model="${id}">${name}</button>`).join('')}
+      </div></figcaption>
+      <div class="cost-plot" aria-live="polite" aria-atomic="true">
+        ${Object.entries(colors).map(([name,color])=>`
+          <div style="--method:${color}" data-method="${name}">
+            <div class="cost-key">${name} <b></b></div>
+            <strong></strong>
+            <div class="meter" aria-hidden="true"><i></i></div>
+          </div>`).join('')}
+      </div>
+    </figure>`;
+  }
+
+  // Use Table 1's total directly. Adding rounded per-benchmark cells can differ.
+  function updateCost(plot,data,model,task,zh) {
+    const values=data[model];
+    const ref=values.MemDist[task][2];
+    const max=Math.max(...Object.keys(colors).map(m=>values[m][task][2]));
+    for(const item of plot.children){
+      const name=item.dataset.method, cost=values[name][task][2];
+      item.querySelector('strong').textContent=cost.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+      item.querySelector('b').textContent=(name==='MemDist'?'1':(cost/ref).toFixed(2))+'×';
+      item.querySelector('i').style.width=100*cost/max+'%';
+      if(name!=='MemDist'){
+        const delta=Math.abs(100*(1-ref/cost)).toFixed(1)+'%';
+        item.title=zh?`与 ${name} 相比，MemDist 的 GPU 时${ref<cost?'减少':'增加'} ${delta}`:
+          `MemDist uses ${delta} ${ref<cost?'fewer':'more'} GPU-hours than ${name}.`;
+      }
+    }
+  }
+
+  function bindOverview(root,data,zh,selection) {
+    const container=root.querySelector('#flower'), plot=root.querySelector('.cost-plot');
+    const menu=root.querySelector('#cost-task'), buttons=root.querySelectorAll('[data-cost-model]');
     const all=[...container.querySelectorAll('.sector')],hub=container.querySelector('#hub');
-    let saved=null;
+    // Hover and focus preview a setting. Only an explicit selection persists.
+    const selectedSector=()=>all.find(s=>s.dataset.model===selection.model&&s.dataset.task===selection.task);
+    let saved=selectedSector();
+    function choose(task,model) {
+      selection.task=task;
+      selection.model=model;
+      saved=selectedSector();
+      draw(saved);
+    }
+    menu.onchange=()=>choose(menu.value,selection.model);
+    for(const b of buttons)b.onclick=()=>choose(selection.task,b.dataset.costModel);
+
     function draw(active){
       for(const s of all){
         s.classList.toggle('selected',s===active);
         s.setAttribute('aria-pressed',s===saved?'true':'false');
       }
       container.classList.toggle('is-reading',Boolean(active));
+      const view=active?active.dataset:selection;
+      menu.value=view.task;
+      for(const b of buttons)b.setAttribute('aria-pressed',b.dataset.costModel===view.model);
+      updateCost(plot,data,view.model,view.task,zh);
       if(!active){hub.innerHTML=center(zh);return;}
       const {model,task}=active.dataset;
       hub.innerHTML=Object.entries(colors).map(([m,color],i)=>{
@@ -68,15 +127,16 @@ const MDCharts = (() => {
           <text x="334" y="${y}" dy=".35em" class="hub-score">${data[model][m][task][0].toFixed(2)}%</text>`;
       }).join('');
     }
+    draw(saved);
     for (const s of all) {
       s.onpointerenter=e=>{if(e.pointerType==='mouse') draw(s);};
       s.onpointerleave=()=>draw(saved);
       s.onfocus=()=>draw(s);
       s.onblur=()=>draw(saved);
-      s.onclick=()=>{saved=saved===s?null:s;draw(saved);};
+      s.onclick=()=>choose(saved===s?'average':s.dataset.task,s.dataset.model);
       s.onkeydown=e=>{
         if(e.key==='Enter'||e.key===' '){e.preventDefault();s.onclick();}
-        if(e.key==='Escape'){saved=null;draw(null);}
+        if(e.key==='Escape')choose('average',selection.model);
         if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
           e.preventDefault();
           all[(all.indexOf(s)+(e.key==='ArrowRight'?1:11))%12].focus();
@@ -84,5 +144,5 @@ const MDCharts = (() => {
       };
     }
   }
-  return {wheel,bindWheel,colors,models,tasks};
+  return {wheel,costChart,bindOverview,colors,models,tasks};
 })();

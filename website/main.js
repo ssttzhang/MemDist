@@ -42,6 +42,7 @@ const bib=`@unpublished{zhang2026memdist,
   note   = {Manuscript}
 }`;
 let zh = (new URLSearchParams(location.search).get('lang') || window.MD_LANG)==='zh';
+const heroCost={model:'9b',task:'average'};
 let task='average', model='9b', order='success', bench='alfworld', size='9b', action='plan';
 const t=(en,cn)=> zh?cn:en;
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -68,6 +69,7 @@ function hero(){
         <a href="${repositoryURL}" class="button" target="_blank" rel="noopener">${icon('code',19)}GitHub</a>
         <button data-panel="cite" class="button minimal">${icon('quote',17)}BibTeX</button>
       </div>
+      ${MDCharts.costChart(zh)}
     </div>
     <figure class="radial">
       <div id="flower">${MDCharts.wheel(data,zh)}</div>
@@ -307,7 +309,7 @@ function render(){
   $('#end').innerHTML=`<div class="wrap foot">${brand()}<span>${t('Code · Apache 2.0','代码 · Apache 2.0')}</span>
     ${pdf(0,t('Paper','论文'))}<button data-panel="cite">BibTeX</button>
     <a href="#overview">${t('Back to top','回到顶部')} ↑</a></div>`;
-  MDCharts.bindWheel($('#flower'),data,zh);
+  MDCharts.bindOverview($('#overview'),data,zh,heroCost);
   updateResults();
   bindTheory();
   bindGuides();
