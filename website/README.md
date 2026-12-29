@@ -17,9 +17,9 @@ Open [index.html](index.html) in a modern browser. The page works from disk or a
 ## Preview and deployment
 
 Open `index.html` directly or run `python -m http.server 8000 --bind 127.0.0.1 --directory website` from the repository root.
-The paper and figures use relative paths. Source links open the bundled files in the reader. Opening a source link in another tab takes you to [the repository](https://github.com/ssttzhang/MemDist).
+On the hosted site, **Read paper** opens arXiv. When opened from disk, it opens the bundled PDF. Links to specific pages always use the bundled PDF. Source links open the bundled files in the reader. Opening a source link in another tab takes you to [the repository](https://github.com/ssttzhang/MemDist).
 
-[English](https://ssttzhang.github.io/MemDist/) · [中文](https://ssttzhang.github.io/MemDist/?lang=zh) · [Paper (PDF)](https://ssttzhang.github.io/MemDist/MemDist.pdf)
+[English](https://ssttzhang.github.io/MemDist/) · [中文](https://ssttzhang.github.io/MemDist/?lang=zh) · [Paper (arXiv:2612.44208)](https://arxiv.org/abs/2612.44208)
 
 To publish an update, run **Deploy project page** from the Actions tab on `main`. The workflow runs only when started manually. It publishes the paper, static assets and source excerpts in `library.js`.
 

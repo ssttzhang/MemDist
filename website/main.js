@@ -35,11 +35,16 @@ const schools=[
  ['Shanghai Innovation Institute','上海创智学院'],['WeChat, Tencent','腾讯微信'],['University College London','伦敦大学学院']
 ];
 const title='MemDist: Memory-Guided Self-Distillation for Recursive Agentic Post-Training';
-const bib=`@unpublished{zhang2026memdist,
+const arxivId='2612.44208';
+const arxivURL=`https://arxiv.org/abs/${arxivId}`;
+const bib=`@misc{zhang2026memdist,
   title  = {{MemDist}: Memory-Guided Self-Distillation for Recursive Agentic Post-Training},
   author = {${authors.map(([name])=>name.split(' ').reverse().join(', ')).join(' and\n            ')}},
   year   = {2026},
-  note   = {Manuscript}
+  eprint = {${arxivId}},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url    = {${arxivURL}}
 }`;
 let zh = (new URLSearchParams(location.search).get('lang') || window.MD_LANG)==='zh';
 const heroCost={model:'9b',task:'average'};
@@ -48,7 +53,11 @@ const t=(en,cn)=> zh?cn:en;
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const wordmark='<span class="wordmark">Mem<span>Dist</span></span>';
 const brand=()=>`<a class="brand" href="#overview">${wordmark}</a>`;
-const pdf=(page,text,cls='textlink')=>`<a class="${cls}" href="${window.MD_PAPER || 'MemDist.pdf'}${page?'#page='+page:''}" target="_blank" rel="noopener">${text}${icon('out',16)}</a>`;
+function pdf(page,text,cls='textlink'){
+  const local=window.MD_PAPER || 'MemDist.pdf';
+  const href=page ? `${local}#page=${page}` : (location.protocol==='file:' ? local : arxivURL);
+  return `<a class="${cls}" href="${href}" target="_blank" rel="noopener">${text}${icon('out',16)}</a>`;
+}
 const repo=(name,label,cls='textlink')=>`<a href="${readerRoot.href}${name}" class="${cls}">${label}${icon('out',15)}</a>`;
 const heading=(n,tag,h)=>`<div><div class="eyebrow"><span>${n}</span>${tag}</div><h2>${h}</h2></div>`;
 const pages=()=>({abstract:t('Abstract','摘要'),method:t('Method','方法'),theory:t('Theory','理论'),results:t('Results','结果'),training:t('Training','训练轨迹'),code:t('Repository','代码'),docs:t('Docs','文档')});
