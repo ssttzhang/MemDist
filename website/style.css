@@ -215,6 +215,12 @@ td:last-child .metric span{min-width:4.1em}
 #end{background:#edf1ed;border-top:1px solid var(--line)}
 .foot{padding-block:29px;gap:26px;font-size:14px}
 .foot>span{margin-right:auto;color:var(--muted)}
+#traffic{display:flex;align-items:center;gap:10px;color:var(--sub);white-space:nowrap}
+#traffic b{margin-left:3px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:950px){
+ .foot{flex-wrap:wrap;row-gap:14px}
+ #traffic{order:3;flex-basis:100%;justify-content:center}
+}
 #info{padding:0;color:var(--ink);background:var(--paper);border:none;border-radius:14px;width:min(90vw,650px);max-height:88dvh}
 #info::backdrop{background:#142d4166}
 #info>div{padding:36px}

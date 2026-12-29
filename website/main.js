@@ -309,6 +309,32 @@ function setActive(){
     else a.removeAttribute('aria-current');
   }
 }
+let traffic;
+function showTraffic(){
+  if(!traffic)return;
+  const el=$('#traffic');
+  const fmt=new Intl.NumberFormat(zh?'zh-CN':'en-US');
+  el.querySelector('.views').textContent=fmt.format(traffic.page_pv);
+  el.querySelector('.visitors').textContent=fmt.format(traffic.page_uv);
+  el.hidden=false;
+}
+async function recordPageView(){
+  const homepage='https://ssttzhang.github.io/MemDist/';
+  if(![homepage,homepage+'index.html'].includes(location.origin+location.pathname))return;
+  try{
+    const response=await fetch('https://bsz.iirose.cn/api',{
+      method:'POST',headers:{'x-bsz-referer':homepage},
+      credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)
+    });
+    if(!response.ok)return;
+    const {success,data}=await response.json();
+    if(!success || ![data?.page_pv,data?.page_uv].every(n=>Number.isSafeInteger(n)&&n>=0))return;
+    traffic=data;
+    showTraffic();
+  }catch{
+    // Keep the footer usable when the counter is blocked or unavailable.
+  }
+}
 function render(){
   document.documentElement.lang=zh?'zh-CN':'en';
   document.title=t(title,'MemDist · 面向智能体递归后训练的记忆引导自蒸馏');
@@ -316,8 +342,12 @@ function render(){
   stopTraining();
   $('#content').innerHTML=hero()+abstractSection()+method()+theory()+results()+trainingSection()+repository()+documentation();
   $('#end').innerHTML=`<div class="wrap foot">${brand()}<span>${t('Code · Apache 2.0','代码 · Apache 2.0')}</span>
+    <div id="traffic" hidden title="${t('Page views and estimated unique visitors via Busuanzi','不蒜子统计的累计浏览量与估算独立访客数')}">
+      <span>${t('Views','浏览量')} <b class="views"></b></span> · <span>${t('Visitors','访客数')} <b class="visitors"></b></span>
+    </div>
     ${pdf(0,t('Paper','论文'))}<button data-panel="cite">BibTeX</button>
     <a href="#overview">${t('Back to top','回到顶部')} ↑</a></div>`;
+  showTraffic();
   MDCharts.bindOverview($('#overview'),data,zh,heroCost);
   updateResults();
   bindTheory();
@@ -381,6 +411,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 window.addEventListener('scroll',setActive,{passive:true});
 render();
+// Language changes call render() again, but only a new document counts as a view.
+recordPageView();
 if(isGuideHash())requestAnimationFrame(()=>navigateGuide());
 else if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 

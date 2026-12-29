@@ -23,6 +23,18 @@ On the hosted site, **Read paper** opens arXiv. When opened from disk, it opens 
 
 To publish an update, run **Deploy project page** from the Actions tab on `main`. The workflow runs only when started manually. It publishes the paper, static assets and source excerpts in `library.js`.
 
+## Page views
+
+The live footer shows cumulative page views and estimated unique visitors for `/MemDist/` via [Busuanzi](https://busuanzi.9420.ltd/). Each page load, including a reload, counts once. Both languages share one counter. Changing languages or navigating within the page adds no views. Local and offline copies skip the request.
+
+The browser sends the canonical project URL to `bsz.iirose.cn` without cookies, query parameters, fragments or a referrer. The service sees the IP address and user agent and uses them to estimate visitor counts. The site stores no visitor ID. If the request fails, the footer hides the counts.
+
+Read the totals without adding a view with the following command. Use `page_pv` and `page_uv` for this project.
+
+```sh
+curl -fsS -H 'x-bsz-referer: https://ssttzhang.github.io/MemDist/' https://bsz.iirose.cn/api
+```
+
 ## Refresh the reader
 
 The generated library.js is included for offline use. After editing the repository, run the following from the repository root in a development environment. The build uses Python 3.10 or newer and MarkdownIt. The English handbook comes from the eight files in the repository docs directory and the configuration index. Keep [the Chinese versions](docs-zh/) in the same heading order as the English files. Their links use the same relative paths as the English originals. The configuration index is translated in docs-zh/configuration.md.
